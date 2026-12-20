@@ -1,78 +1,79 @@
-# Real-Time Grey-Fabric Defect Detection with YOLO11
+# Real-Time Fabric Defect Detection with YOLO11
 
-Code, trained weights, and demo artifacts for *Real-Time Grey-Fabric Defect
-Detection with YOLO11, Synthetic Copy-Paste Augmentation, and Edge
-Quantization for Industrial Quality Assessment* (Mohiuddin Adnan, Nafis
-Ahmad — Dept. of Industrial and Production Engineering, BUET). Derived from
-the authors' BUET undergraduate thesis.
+Code and trained weights for *Real-Time Fabric Defect Detection with YOLO11:
+Provenance-Aware Splitting, Cross-Format Export and INT8 Quantization, and
+Four-Point Grading* (Mohiuddin Adnan, Nafis Ahmad, Dept. of Industrial and
+Production Engineering, BUET). Derived from the authors' BUET undergraduate
+thesis.
+
+## Correction to earlier results
+
+An earlier version of this repository reported **0.765** mAP@0.5 for the
+proposed model. That figure was inflated by data leakage: augmented copies of
+the same photograph were in both training and test (38 of 121 test images).
+After splitting by source photograph, the model scores **0.511**. The two test
+sets differ in size and composition, so not all of the gap is due to leakage.
+Please do not cite 0.765.
+
+## Results (test split: 118 images, 162 instances)
+
+| Measure | Value |
+|---|---|
+| mAP@0.5, four classes, seed 0 | 0.511 |
+| mAP@0.5, mean of three seeds | 0.490 ± 0.034 |
+| Matched three-class test, YOLOv10m @320 baseline | 0.357 |
+| Matched three-class test, YOLO11s @640 proposed (seed 0) | 0.410 |
+| OpenVINO INT8 on Ryzen 7 5800X, model inference only | 38.0 FPS |
+
+At confidence 0.30 the detector finds 7 of 22 holes and 2 of 22 vertical lines.
+**It is not ready for unsupervised use.** The gain over the baseline is not
+established: it is smaller than the spread between training seeds.
 
 ## What's here
 
 | Path | Contents |
 |---|---|
-| `data/` | Dataset construction and augmentation: `build_dataset_v2.py` (ingest + split), `slim_dataset.py`, `augment_copy_paste.py` (training-split-only copy-paste augmentation) |
-| `train/` | Training scripts for the ablation ladder and the two reference models (`phase2_ablation.py`, `rerun_phase1.py`, `phase1_followup.py`, `train_980ti.py`, `train_local.py`) |
-| `eval/` | Accuracy and latency evaluation: `bench_isolated.py` (process-isolated cross-format CPU benchmark), `bench_formats.py`, `benchmark_vanilla_vs_sahi.py`, `compare_models.py`, `export_all.py`, `sahi_infer.py` |
-| `deploy/` | End-to-end deployment pipeline: `tracker_v2.py` (detection + BoT-SORT tracking + Four-Point grading + SQLite logging), `realtime_pipeline.py`, `pi5_inference.py`, `dashboard.py`, `defect_db.py` |
-| `weights/` | Trained checkpoints (see table below) |
-| `demo/fabric_demo.db` | SQLite log from the 7,809-frame demo run reported in the paper |
-| `notebooks/train_colab.ipynb` | Colab notebook for reproducing training on a free GPU runtime |
-| `docs/` | Phase-by-phase development notes |
-| `setup_local_env.ps1` | Local environment setup (PowerShell) |
+| `data/build_dataset_v3.py` | Current split (by source photograph) and copy-paste synthesis |
+| `data/splits/` | Split manifest and leakage audit |
+| `train/phase3_pipeline.py` | Training and evaluation behind the reported results |
+| `eval/` | Bootstrap intervals, threshold sweep, confusion matrix, SAHI, CPU benchmark |
+| `eval/checks/` | Border and SAHI verification scripts |
+| `results/` | Result files (JSON) |
+| `weights/` | Final checkpoints |
+| `deploy/` | Detection, BoT-SORT tracking, Four-Point grading, SQLite log, dashboard |
+| `demo/fabric_demo.db` | Log from an earlier model; not a result of the current one |
 
-## Trained weights
+`data/build_dataset_v2.py`, `data/augment_copy_paste.py`, `train/phase2_ablation.py`
+and `train/rerun_phase1.py` belong to the earlier version. `build_dataset_v2.py`
+is still needed, because the v3 script starts from its output.
 
-| File | Role | Params | mAP@0.5 (own protocol, see paper) |
-|---|---|---|---|
-| `yolo11s_proposed.pt` | Proposed model (YOLO11s, 640px, full recipe) | 9.41 M | 0.765 (4-class, n=121) |
-| `yolov10m_baseline_R1.pt` | Retrained baseline (YOLOv10m, 320px, original recipe) | 15.31 M | 0.524 (matched 3-class, n=121) |
-| `yolo26m.pt` | Comparison architecture (YOLO26m, same split/recipe as proposed) | 20.35 M | 0.723 (4-class, n=121) |
+## Weights
 
-All three share the identical training/validation/test split of
-`Fabric_Dataset_v2` (not redistributed here — see **Dataset** below). Full
-per-class results, the four-rung ablation, and the CPU cross-format
-benchmark are in the paper.
+| File | Model | Params |
+|---|---|---|
+| `yolo11s_v3_seed0.pt` | Proposed (YOLO11s, 640 px, full recipe) | 9.41 M |
+| `yolov10m_v3_baseline_R1.pt` | Baseline (YOLOv10m, 320 px) | 15.31 M |
 
-## Dataset
+## Data
 
-The training/validation/test images are **not included in this repository**.
-They combine an original 466-image three-class corpus with a larger
-DatasetNinja-sourced `stain`-class contribution; redistribution terms for the
-DatasetNinja portion have not yet been confirmed, so no image data is
-released pending that check. `data/build_dataset_v2.py` documents exactly
-how the split was constructed once source imagery is obtained.
+No images are included. Terms differ by source:
 
-## Reproducing
+- Fabric Stain Dataset (Pathirana, 2020): CC0 1.0
+- Hole and line photographs (Ranathunga, 2020): licence listed as unknown
+- AITEX backgrounds: no licence stated, citation requested
+- Peng et al. (2020) backgrounds: no licence found
 
-1. `pip install -r requirements.txt` (or run `setup_local_env.ps1` on
-   Windows).
-2. Point `data/build_dataset_v2.py` at your own copy of the source corpus
-   and run it to reproduce `Fabric_Dataset_v2`.
-3. `train/phase2_ablation.py` reproduces the four-rung ablation ladder
-   (R1–R4) reported in the paper; `train/rerun_phase1.py` reproduces the
-   four-class proposed model and the YOLO26m comparison.
-4. `eval/bench_isolated.py` reproduces the cross-format CPU latency table
-   (each format benchmarked in its own subprocess to avoid thread-pool
-   cross-contamination — see the paper for why that matters).
-5. `deploy/tracker_v2.py` runs the full detection → tracking → Four-Point
-   grading → SQLite logging pipeline on a video file.
+The manifests list source file names so the split can be rebuilt once you have
+obtained the images.
 
-Scripts currently contain absolute Windows paths from the original
-development machine; update the path constants near the top of each file
-before running.
+## Running
 
-## Environment
+`pip install -r requirements.txt`. Developed with Python 3.12.6,
+`torch==2.4.1+cu118`, `ultralytics==8.4.48` on Windows. Scripts contain
+absolute paths from the development machine; edit the path constants near the
+top of each file first.
 
-Developed and benchmarked with Python 3.12.6, `torch==2.4.1+cu118`,
-`ultralytics==8.4.48`, on Windows. GPU benchmarks used an RTX 5060
-(training also used a GTX 980Ti for some runs — see the paper for which).
+## Licence
 
-## Citation
-
-If you use this code or these weights, please cite the paper (full citation
-to be added on publication).
-
-## License
-
-Code in this repository is released under the MIT License (see `LICENSE`).
-This does not extend to any dataset imagery, which is not included here.
+Code is under the MIT Licence (see `LICENSE`). This does not cover any dataset
+imagery.

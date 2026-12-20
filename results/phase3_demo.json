@@ -1,0 +1,27 @@
+{
+  "source": "D:\\Local Disk (B)\\Thesis\\runs\\Fabric defect.mp4",
+  "fabric_width_in": 60.0,
+  "px_per_inch": 10.666666666666666,
+  "notes": "speed=8.0m/min sahi=False",
+  "video_frames": 7809,
+  "video_fps": 30.0,
+  "video_seconds": 260.3,
+  "pipeline_wall_seconds_db": 221.3,
+  "child_process_wall_seconds": 225.7,
+  "avg_fps_db": 35.3,
+  "detection_rows": 5818,
+  "last_frame_with_detection": 7737,
+  "unique_tracks": 211,
+  "tracks_by_majority_class": {
+    "hole": 134,
+    "vertical_line": 28,
+    "stain": 21,
+    "horizontal_line": 28
+  },
+  "track_class_pairs": 234,
+  "four_point_total_peak_points": 820,
+  "yards": 37.91,
+  "points_per_100_linear_yd": 2162.9,
+  "points_per_100_sq_yd": 1297.8,
+  "generated": "2026-09-19 09:55:58"
+}

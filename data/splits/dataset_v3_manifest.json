@@ -1,0 +1,197 @@
+{
+  "source": "D:\\Local Disk (B)\\Thesis\\Claude_Modified_YOLOv11s\\Fabric_Dataset_v2",
+  "output": "D:\\Local Disk (B)\\Thesis\\Claude_Modified_YOLOv11s\\Fabric_Dataset_v3",
+  "grouping": {
+    "method": "Roboflow source name with the duplicate-upload marker removed",
+    "v4_images": 442,
+    "v4_source_photographs": 189,
+    "copies_per_photograph": {
+      "1": 59,
+      "3": 123,
+      "2": 7
+    },
+    "groups_with_consistent_instance_counts": 189,
+    "unique_instances_one_copy_per_photo": {
+      "hole": 94,
+      "horizontal_line": 63,
+      "vertical_line": 99
+    }
+  },
+  "targets": {
+    "test": {
+      "hole": 20,
+      "horizontal_line": 16,
+      "vertical_line": 22
+    },
+    "valid": {
+      "hole": 12,
+      "horizontal_line": 10,
+      "vertical_line": 12
+    },
+    "tolerance": 2
+  },
+  "v4_photographs_per_split": {
+    "test": 39,
+    "valid": 27,
+    "train": 123
+  },
+  "splits_real_images": {
+    "train": {
+      "images": 893,
+      "by_family": {
+        "final_free": 278,
+        "ninja_free": 11,
+        "ninja_stain": 306,
+        "v4": 298
+      },
+      "empty_label_images": 291,
+      "instances": {
+        "hole": 145,
+        "horizontal_line": 69,
+        "vertical_line": 154,
+        "stain": 686
+      }
+    },
+    "valid": {
+      "images": 108,
+      "by_family": {
+        "v4": 27,
+        "final_free": 35,
+        "ninja_free": 1,
+        "ninja_stain": 45
+      },
+      "empty_label_images": 36,
+      "instances": {
+        "hole": 14,
+        "horizontal_line": 12,
+        "vertical_line": 12,
+        "stain": 84
+      }
+    },
+    "test": {
+      "images": 118,
+      "by_family": {
+        "v4": 39,
+        "final_free": 32,
+        "ninja_stain": 47
+      },
+      "empty_label_images": 32,
+      "instances": {
+        "hole": 22,
+        "horizontal_line": 18,
+        "vertical_line": 22,
+        "stain": 100
+      }
+    }
+  },
+  "dropped_extra_copies_in_valid_test": 78,
+  "synthetic": {
+    "images": 725,
+    "attempts": 729,
+    "crop_pool": {
+      "hole": 139,
+      "horizontal_line": 64,
+      "vertical_line": 144
+    },
+    "crops_excluded_for_black_corners": 21,
+    "train_instances_before": {
+      "hole": 145,
+      "horizontal_line": 69,
+      "vertical_line": 154,
+      "stain": 686
+    },
+    "train_instances_after": {
+      "hole": 600,
+      "horizontal_line": 600,
+      "vertical_line": 600,
+      "stain": 686
+    },
+    "mean_black_fraction_in_boxes": {
+      "synthetic": {
+        "vertical_line": 0.0001,
+        "horizontal_line": 0.0003,
+        "hole": 0.0002
+      },
+      "real_train": {
+        "hole": 0.0093,
+        "vertical_line": 0.0407,
+        "horizontal_line": 0.0313
+      }
+    },
+    "fixes": [
+      "alpha mask with a feathered border",
+      "mask rotated with the patch, so rotation corners are transparent",
+      "crops with >2% black pixels (Roboflow rotation corners) excluded",
+      "labels are the tight bounds of alpha > 64"
+    ]
+  },
+  "test_3class": {
+    "hole": 22,
+    "horizontal_line": 18,
+    "vertical_line": 22
+  },
+  "audit": {
+    "source_name_overlap_across_splits": {
+      "train&valid": 0,
+      "train&test": 0,
+      "valid&test": 0
+    },
+    "content_detector_calibration": {
+      "copy_pairs": 376,
+      "different_photo_pairs": 2000,
+      "detectors": {
+        "dihedral_dhash_bits": {
+          "copy_pairs_median": 6.0,
+          "different_photo_median": 17.0,
+          "best_at_1pct_false_matches": {
+            "threshold": 2.0,
+            "copy_recall": 0.17,
+            "false_match_rate": 0.0065
+          }
+        },
+        "rotation_searched_thumbnail_ncc": {
+          "copy_pairs_median": 0.9410131871700287,
+          "different_photo_median": 0.5000604838132858,
+          "best_at_1pct_false_matches": {
+            "threshold": 0.9224791526794434,
+            "copy_recall": 0.585,
+            "false_match_rate": 0.01
+          }
+        },
+        "orb_ransac_inliers": {
+          "copy_pairs_median": 0.0,
+          "different_photo_median": 0.0,
+          "best_at_1pct_false_matches": {
+            "threshold": 17.0,
+            "copy_recall": 0.13,
+            "false_match_rate": 0.0095
+          }
+        }
+      },
+      "conclusion": "none of the content-based detectors separates Roboflow copies from different photographs of similar fabric well enough to serve as an independent audit; the split guarantee rests on source-name grouping, which reproduces exactly how the copies were generated"
+    },
+    "test_v4_representatives_by_original_roboflow_split": {
+      "test": 4,
+      "train": 26,
+      "valid": 9
+    },
+    "test_v4_photographs_vs_original_train_split": {
+      "no copy in the original train split": 13,
+      "a copy was in the original train split": 26
+    },
+    "test_v4_instances_vs_original_train_split": {
+      "no copy in the original train split": {
+        "hole": 10,
+        "vertical_line": 6,
+        "horizontal_line": 6
+      },
+      "a copy was in the original train split": {
+        "hole": 12,
+        "vertical_line": 16,
+        "horizontal_line": 12
+      }
+    }
+  },
+  "seconds": 71.6,
+  "generated": "2026-09-17 18:19:25"
+}

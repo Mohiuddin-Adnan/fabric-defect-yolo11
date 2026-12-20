@@ -1,0 +1,50 @@
+{
+  "smoke": false,
+  "current": null,
+  "note": "finished in 4.6 h",
+  "steps": [
+    {
+      "step": "train R4_seed1",
+      "ok": true,
+      "detail": "155 epochs, best 125, 103 min",
+      "at": "2026-09-19 17:58:39"
+    },
+    {
+      "step": "eval4 R4_seed1",
+      "ok": true,
+      "detail": "mAP50 0.4506  mAP50-95 0.2215  P 0.551  R 0.392",
+      "at": "2026-09-19 18:01:22"
+    },
+    {
+      "step": "eval3 R4_seed1",
+      "ok": true,
+      "detail": "mAP50 0.3333  mAP50-95 0.1295  P 0.473  R 0.290",
+      "at": "2026-09-19 18:04:02"
+    },
+    {
+      "step": "train R4_seed2",
+      "ok": true,
+      "detail": "208 epochs, best 200, 153 min",
+      "at": "2026-09-19 20:39:29"
+    },
+    {
+      "step": "eval4 R4_seed2",
+      "ok": true,
+      "detail": "mAP50 0.5092  mAP50-95 0.2461  P 0.614  R 0.471",
+      "at": "2026-09-19 20:43:15"
+    },
+    {
+      "step": "eval3 R4_seed2",
+      "ok": true,
+      "detail": "mAP50 0.3946  mAP50-95 0.1556  P 0.561  R 0.384",
+      "at": "2026-09-19 20:45:54"
+    },
+    {
+      "step": "summary",
+      "ok": true,
+      "detail": "phase3_summary.json",
+      "at": "2026-09-19 20:45:55"
+    }
+  ],
+  "updated": "2026-09-19 20:45:55"
+}

@@ -1,0 +1,67 @@
+{
+  "n_bootstrap": 2000,
+  "seed": 0,
+  "n_images": 118,
+  "weights": "D:\\Local Disk (B)\\Thesis\\Claude_Modified_YOLOv11s\\runs_v3\\R4_v11s_640_full\\weights\\best.pt",
+  "data": "D:\\Local Disk (B)\\Thesis\\Claude_Modified_YOLOv11s\\phase3_artifacts\\data_4class.yaml",
+  "method": "validator-hook (DetMetrics.update_stats) + ultralytics ap_per_class per resample",
+  "per_class": {
+    "hole": {
+      "full_sample_ap50": 0.48558557943788033,
+      "bootstrap_mean": 0.49803659356901964,
+      "ci95_lo": 0.2952320878032953,
+      "ci95_hi": 0.7284566933638442,
+      "n_replicates_used": 2000
+    },
+    "horizontal_line": {
+      "full_sample_ap50": 0.4162729757621399,
+      "bootstrap_mean": 0.4319833303460497,
+      "ci95_lo": 0.23145606993283044,
+      "ci95_hi": 0.6417827735622678,
+      "n_replicates_used": 2000
+    },
+    "vertical_line": {
+      "full_sample_ap50": 0.32831152886235226,
+      "bootstrap_mean": 0.3601580954856519,
+      "ci95_lo": 0.14838114482774856,
+      "ci95_hi": 0.6256183829042159,
+      "n_replicates_used": 2000
+    },
+    "stain": {
+      "full_sample_ap50": 0.8148381059303226,
+      "bootstrap_mean": 0.8208400005728422,
+      "ci95_lo": 0.7313330243785391,
+      "ci95_hi": 0.8981666735940004,
+      "n_replicates_used": 2000
+    }
+  },
+  "full_sample_ap50": {
+    "hole": 0.48558557943788033,
+    "horizontal_line": 0.4162729757621399,
+    "vertical_line": 0.32831152886235226,
+    "stain": 0.8148381059303226
+  },
+  "overall_map50": {
+    "full_sample": 0.5112520474981738,
+    "bootstrap_mean": 0.5277545049933908,
+    "ci95_lo": 0.43009366631923135,
+    "ci95_hi": 0.631989097017626
+  },
+  "sanity": {
+    "validator_ap50": {
+      "hole": 0.48558557943788033,
+      "horizontal_line": 0.4162729757621399,
+      "vertical_line": 0.32831152886235226,
+      "stain": 0.8148381059303226
+    },
+    "abs_diff_full_sample_vs_validator": {
+      "hole": 0.0,
+      "horizontal_line": 0.0,
+      "vertical_line": 0.0,
+      "stain": 0.0
+    },
+    "passes": true
+  },
+  "bootstrap_seconds": 6.5,
+  "generated": "2026-09-19 09:24:10"
+}

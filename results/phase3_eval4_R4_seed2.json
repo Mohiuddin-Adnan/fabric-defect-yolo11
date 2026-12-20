@@ -1,0 +1,42 @@
+{
+  "weights": "D:\\Local Disk (B)\\Thesis\\Claude_Modified_YOLOv11s\\runs_v3\\R4_seed2\\weights\\best.pt",
+  "data": "D:\\Local Disk (B)\\Thesis\\Claude_Modified_YOLOv11s\\phase3_artifacts\\data_4class.yaml",
+  "split": "test",
+  "imgsz": 640,
+  "conf": 0.001,
+  "nms_iou": 0.7,
+  "device": "0",
+  "overall": {
+    "P": 0.6142,
+    "R": 0.4712,
+    "mAP50": 0.5092,
+    "mAP50_95": 0.2461
+  },
+  "per_class": {
+    "hole": {
+      "mAP50": 0.3639,
+      "mAP50_95": 0.1521,
+      "P": 0.6652,
+      "R": 0.3636
+    },
+    "horizontal_line": {
+      "mAP50": 0.4539,
+      "mAP50_95": 0.1927,
+      "P": 0.467,
+      "R": 0.4444
+    },
+    "vertical_line": {
+      "mAP50": 0.3661,
+      "mAP50_95": 0.1218,
+      "P": 0.5548,
+      "R": 0.3407
+    },
+    "stain": {
+      "mAP50": 0.8528,
+      "mAP50_95": 0.5178,
+      "P": 0.7698,
+      "R": 0.7358
+    }
+  },
+  "generated": "2026-09-19 20:43:14"
+}

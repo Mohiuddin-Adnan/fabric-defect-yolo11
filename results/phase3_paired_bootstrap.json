@@ -1,0 +1,21 @@
+{
+  "verification": {
+    "R1_full_sample": 0.3569,
+    "R1_validator": 0.3569,
+    "R4_full_sample": 0.4101,
+    "R4_validator": 0.4101,
+    "max_abs_diff": 0.0
+  },
+  "interval_reported": true,
+  "n_images": 118,
+  "n_bootstrap": 2000,
+  "seed": 0,
+  "point_difference": 0.0531,
+  "bootstrap_mean": 0.0491,
+  "ci95": [
+    -0.0509,
+    0.1533
+  ],
+  "p_R4_greater_than_R1": 0.834,
+  "note": "test-image resampling only; independent of the seed-to-seed training spread"
+}

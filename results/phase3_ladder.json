@@ -1,0 +1,109 @@
+{
+  "protocol": "All rungs train on Fabric_Dataset_v3/train (source-photograph-grouped split) and are scored on the matched three-class test set at their own training resolution, conf=0.001, NMS IoU 0.7.",
+  "test_3class": {
+    "images": 118,
+    "instances": {
+      "hole": 22,
+      "vertical_line": 22,
+      "horizontal_line": 18
+    },
+    "total": 62
+  },
+  "rungs": {
+    "R1_v10m_320_base": {
+      "P": 0.5255,
+      "R": 0.3993,
+      "mAP50": 0.3569,
+      "mAP50_95": 0.1186
+    },
+    "R2_v11s_320_base": {
+      "P": 0.4873,
+      "R": 0.372,
+      "mAP50": 0.3941,
+      "mAP50_95": 0.1313
+    },
+    "R3_v11s_640_base": {
+      "P": 0.5538,
+      "R": 0.3653,
+      "mAP50": 0.3958,
+      "mAP50_95": 0.1377
+    },
+    "R4_v11s_640_full": {
+      "P": 0.576,
+      "R": 0.4091,
+      "mAP50": 0.4101,
+      "mAP50_95": 0.1484
+    }
+  },
+  "ladder": [
+    {
+      "factor": "architecture",
+      "mAP50": {
+        "from": 0.3569,
+        "to": 0.3941,
+        "abs": 0.0372,
+        "rel_pct": 10.4
+      },
+      "mAP50_95": {
+        "from": 0.1186,
+        "to": 0.1313,
+        "abs": 0.0127,
+        "rel_pct": 10.7
+      },
+      "share_of_total_mAP50_pct": 69.9
+    },
+    {
+      "factor": "resolution",
+      "mAP50": {
+        "from": 0.3941,
+        "to": 0.3958,
+        "abs": 0.0017,
+        "rel_pct": 0.4
+      },
+      "mAP50_95": {
+        "from": 0.1313,
+        "to": 0.1377,
+        "abs": 0.0064,
+        "rel_pct": 4.9
+      },
+      "share_of_total_mAP50_pct": 3.2
+    },
+    {
+      "factor": "training recipe",
+      "mAP50": {
+        "from": 0.3958,
+        "to": 0.4101,
+        "abs": 0.0143,
+        "rel_pct": 3.6
+      },
+      "mAP50_95": {
+        "from": 0.1377,
+        "to": 0.1484,
+        "abs": 0.0107,
+        "rel_pct": 7.8
+      },
+      "share_of_total_mAP50_pct": 26.9
+    }
+  ],
+  "total": {
+    "mAP50": {
+      "from": 0.3569,
+      "to": 0.4101,
+      "abs": 0.0532,
+      "rel_pct": 14.9
+    },
+    "mAP50_95": {
+      "from": 0.1186,
+      "to": 0.1484,
+      "abs": 0.0298,
+      "rel_pct": 25.1
+    }
+  },
+  "published_train9_on_v3_matched_test": {
+    "P": 0.4672,
+    "R": 0.4579,
+    "mAP50": 0.4375,
+    "mAP50_95": 0.2274
+  },
+  "generated": "2026-09-19 09:21:02"
+}

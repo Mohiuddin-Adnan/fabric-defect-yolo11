@@ -20,18 +20,18 @@ pip install sahi opencv-python pyyaml ultralytics
 $W = "D:/Local Disk (B)/Thesis/runs_v2/fabric_v2/weights/best.pt"
 
 # 1. Single image (SAHI)
-python C:/Users/anik1/sahi_infer.py --weights $W --source sample.jpg --save
+python sahi_infer.py --weights $W --source sample.jpg --save
 
 # 2. Compare vanilla vs SAHI on whole test split
-python C:/Users/anik1/benchmark_vanilla_vs_sahi.py --weights $W --device 0
+python benchmark_vanilla_vs_sahi.py --weights $W --device 0
 
 # 3. Real-time on the existing demo video
-python C:/Users/anik1/realtime_pipeline.py --weights $W `
+python realtime_pipeline.py --weights $W `
        --source "D:/Local Disk (B)/Thesis/runs/Fabric defect.mp4" `
        --fabric-width-in 60 --show
 
 # 4. Webcam
-python C:/Users/anik1/realtime_pipeline.py --weights $W --source 0 --show
+python realtime_pipeline.py --weights $W --source 0 --show
 ```
 
 ## Tunable knobs

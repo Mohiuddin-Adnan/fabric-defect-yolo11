@@ -72,9 +72,9 @@ from pathlib import Path
 
 ROOT = Path("D:/Local Disk (B)/Thesis")
 V11S = ROOT / "Claude_Modified_YOLOv11s"
-OUT = V11S / "phase1_artifacts"
-WEIGHTS_DIR = V11S / "runs_v2/fabric_v2/weights"
-DATA_4C = OUT / "data_4class.yaml"
+OUT = Path(os.environ.get("BENCH_OUT", str(V11S / "phase1_artifacts")))
+WEIGHTS_DIR = Path(os.environ.get("BENCH_WEIGHTS_DIR", str(V11S / "runs_v2/fabric_v2/weights")))
+DATA_4C = Path(os.environ.get("BENCH_DATA", str(OUT / "data_4class.yaml")))
 
 CANDIDATES = [
     ("pt",            "best.pt",                              True),
